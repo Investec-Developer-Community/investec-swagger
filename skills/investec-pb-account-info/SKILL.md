@@ -89,8 +89,7 @@ Useful query params:
 - `GET /za/pb/v1/accounts/beneficiarycategories?profileId={profileId}`
 - `GET /za/pb/v1/profiles/{profileId}/accounts/{accountId}/beneficiaries`
 
-Notes:
-- `beneficiarycategories` requires the `profileId` query parameter and returns `data` as an array of `{ CategoryId, CategoryName, DefaultCategory }` objects.
+`beneficiarycategories` requires the `profileId` query parameter and returns `data` as an array of `{ CategoryId, CategoryName, DefaultCategory }` objects. Use the `profileId` returned by `GET /za/pb/v1/profiles` for the selected profile (see workflow 5).
 
 ### 8) Payments (batch)
 - `POST /za/pb/v1/accounts/{accountId}/paymultiple`

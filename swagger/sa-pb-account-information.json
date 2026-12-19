@@ -851,7 +851,7 @@
           {
             "name": "profileId",
             "in": "query",
-            "description": "The unique identifier of the online banking profile.",
+            "description": "The unique identifier of the online banking profile, as returned by GET /za/pb/v1/profiles.",
             "required": true,
             "style": "form",
             "schema": {
@@ -3371,27 +3371,7 @@
             "description": "List of beneficiary categories available on the profile.",
             "type": "array",
             "items": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "CategoryId",
-                "CategoryName",
-                "DefaultCategory"
-              ],
-              "properties": {
-                "CategoryId": {
-                  "description": "A unique and immutable identifier used to identify the beneficiary category resource. This identifier has no meaning to the account owner.",
-                  "type": "string"
-                },
-                "DefaultCategory": {
-                  "description": "A flag identifying the default category.",
-                  "type": "string"
-                },
-                "CategoryName": {
-                  "description": "The beneficiary category name.",
-                  "type": "string"
-                }
-              }
+              "$ref": "#/components/schemas/BeneficiarycategoriesDataModel"
             }
           },
           "meta": {
@@ -3421,19 +3401,19 @@
         }
       },
       "BeneficiarycategoriesDataModel": {
-        "description": "Set of elements used to define the beneficiaries category details.",
+        "description": "A beneficiary category available on the profile.",
         "type": "object",
         "additionalProperties": false,
         "properties": {
-          "id": {
+          "CategoryId": {
             "description": "A unique and immutable identifier used to identify the beneficiary category resource. This identifier has no meaning to the account owner.",
             "type": "string"
           },
-          "isDefault": {
+          "DefaultCategory": {
             "description": "A flag identifying the default category.",
             "type": "string"
           },
-          "name": {
+          "CategoryName": {
             "description": "The beneficiary category name.",
             "type": "string"
           }

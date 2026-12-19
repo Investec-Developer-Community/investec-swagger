@@ -153,6 +153,22 @@
             ]
           }
         ],
+        "requestBody": {
+          "description": "Details of the virtual card to create.",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateVirtualCardRequest"
+              },
+              "example": {
+                "AccountNumber": "10011001100",
+                "EmbossName": "CardEmbossName",
+                "EmbossName2": "CardEmbossName2"
+              }
+            }
+          }
+        },
         "x-code-samples": [
           {
             "lang": "Curl",
@@ -1672,6 +1688,28 @@
           "meta"
         ],
         "title": "Cards"
+      },
+      "CreateVirtualCardRequest": {
+        "type": "object",
+        "required": [
+          "AccountNumber",
+          "EmbossName"
+        ],
+        "properties": {
+          "AccountNumber": {
+            "type": "string",
+            "description": "The account number the virtual card is associated with."
+          },
+          "EmbossName": {
+            "type": "string",
+            "description": "The primary cardholder name embossed on the card."
+          },
+          "EmbossName2": {
+            "type": "string",
+            "description": "The optional second line of the cardholder name embossed on the card."
+          }
+        },
+        "title": "CreateVirtualCardRequest"
       },
       "CreateCard": {
         "type": "object",

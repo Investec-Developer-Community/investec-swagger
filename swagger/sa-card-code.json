@@ -1691,7 +1691,6 @@
       },
       "CreateVirtualCardRequest": {
         "type": "object",
-        "additionalProperties": false,
         "required": [
           "AccountNumber",
           "EmbossName"
@@ -1703,11 +1702,11 @@
           },
           "EmbossName": {
             "type": "string",
-            "description": "The name embossed on the card."
+            "description": "The primary cardholder name embossed on the card."
           },
           "EmbossName2": {
             "type": "string",
-            "description": "The optional second name embossed on the card."
+            "description": "The optional second line of the cardholder name embossed on the card."
           }
         },
         "title": "CreateVirtualCardRequest"

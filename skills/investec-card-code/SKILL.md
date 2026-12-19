@@ -66,7 +66,7 @@ Typical headers:
 - `GET /za/v1/cards`
 - `POST /za/v1/cards`
 
-Create Virtual Card expects details such as `AccountNumber`, `EmbossName`, and `EmbossName2`.
+Create Virtual Card expects a JSON body with `AccountNumber` and `EmbossName` (required), plus the optional `EmbossName2` for a second line.
 
 ### 2) Get/update a card
 - `GET /za/v1/cards/{cardKey}`

@@ -847,7 +847,19 @@
             ]
           }
         ],
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "profileId",
+            "in": "query",
+            "description": "The unique identifier of the online banking profile, as returned by GET /za/pb/v1/profiles.",
+            "required": true,
+            "style": "form",
+            "schema": {
+              "type": "string",
+              "example": "10164601247279"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Resource has been retrieved",
@@ -857,13 +869,15 @@
                   "$ref": "#/components/schemas/Beneficiarycategories"
                 },
                 "example": {
-                  "data": {
-                    "id": "10164601247279",
-                    "isDefault": "true",
-                    "name": "Not Categorised"
-                  },
+                  "data": [
+                    {
+                      "CategoryId": "10164601247279",
+                      "CategoryName": "Not Categorised",
+                      "DefaultCategory": "true"
+                    }
+                  ],
                   "links": {
-                    "self": "https://openapi.investec.com/za/pb/v1/accounts/beneficiarycategories"
+                    "self": "https://openapi.investec.com/za/pb/v1/accounts/beneficiarycategories?profileId=10164601247279"
                   },
                   "meta": {
                     "totalPages": 1
@@ -3354,22 +3368,10 @@
         "additionalProperties": false,
         "properties": {
           "data": {
-            "description": "Set of elements used to define the beneficiaries category details.",
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "id": {
-                "description": "A unique and immutable identifier used to identify the beneficiary category resource. This identifier has no meaning to the account owner.",
-                "type": "string"
-              },
-              "isDefault": {
-                "description": "A flag identifying the default category.",
-                "type": "string"
-              },
-              "name": {
-                "description": "The beneficiary category name.",
-                "type": "string"
-              }
+            "description": "List of beneficiary categories available on the profile.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BeneficiarycategoriesDataModel"
             }
           },
           "meta": {
@@ -3399,19 +3401,19 @@
         }
       },
       "BeneficiarycategoriesDataModel": {
-        "description": "Set of elements used to define the beneficiaries category details.",
+        "description": "A beneficiary category available on the profile.",
         "type": "object",
         "additionalProperties": false,
         "properties": {
-          "id": {
+          "CategoryId": {
             "description": "A unique and immutable identifier used to identify the beneficiary category resource. This identifier has no meaning to the account owner.",
             "type": "string"
           },
-          "isDefault": {
+          "DefaultCategory": {
             "description": "A flag identifying the default category.",
             "type": "string"
           },
-          "name": {
+          "CategoryName": {
             "description": "The beneficiary category name.",
             "type": "string"
           }

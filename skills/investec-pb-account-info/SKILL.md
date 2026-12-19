@@ -86,8 +86,11 @@ Useful query params:
 
 ### 7) Beneficiaries (global and profile-scoped)
 - `GET /za/pb/v1/accounts/beneficiaries`
-- `GET /za/pb/v1/accounts/beneficiarycategories`
+- `GET /za/pb/v1/accounts/beneficiarycategories?profileId={profileId}`
 - `GET /za/pb/v1/profiles/{profileId}/accounts/{accountId}/beneficiaries`
+
+Notes:
+- `beneficiarycategories` requires the `profileId` query parameter and returns `data` as an array of `{ CategoryId, CategoryName, DefaultCategory }` objects.
 
 ### 8) Payments (batch)
 - `POST /za/pb/v1/accounts/{accountId}/paymultiple`
